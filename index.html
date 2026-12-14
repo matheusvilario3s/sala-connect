@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sala Connect · 3S Networks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0B0B0C; cursor: none; }
+  body {
+    background-image: url("fundo.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: "Montserrat", Arial, sans-serif;
+  }
+  .relogio {
+    position: fixed;
+    left: 50%;
+    bottom: 5.5vh;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: baseline;
+    gap: 1.1vw;
+    color: #FFFFFF;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .hora { font-weight: 300; font-size: 3.2vw; letter-spacing: 0.04em; }
+  .sep { width: 1px; height: 2.2vw; background: rgba(255,255,255,0.28); align-self: center; }
+  .data { font-weight: 400; font-size: 1.15vw; color: #B4BAC2; letter-spacing: 0.06em; }
+</style>
+</head>
+<body>
+  <div class="relogio" aria-live="off">
+    <span class="hora" id="hora">--:--</span>
+    <span class="sep"></span>
+    <span class="data" id="data"></span>
+  </div>
+<script>
+  var fuso = "America/Sao_Paulo";
+  var fmtHora = new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: fuso });
+  var fmtData = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "2-digit", month: "long", timeZone: fuso });
+  function atualizar() {
+    var agora = new Date();
+    document.getElementById("hora").textContent = fmtHora.format(agora);
+    var d = fmtData.format(agora);
+    document.getElementById("data").textContent = d.charAt(0).toUpperCase() + d.slice(1);
+    setTimeout(atualizar, 1000 - (agora.getMilliseconds()));
+  }
+  atualizar();
+  // recarrega a cada 6 horas para pegar atualizações do site
+  setTimeout(function () { location.reload(); }, 6 * 60 * 60 * 1000);
+</script>
+</body>
+</html>
